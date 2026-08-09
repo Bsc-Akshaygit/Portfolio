@@ -1,12 +1,17 @@
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import {
   Mail,
   MapPin,
   Phone,
   Send,
+  AlertCircle,
 } from "react-feather";
-
-const CONTACT_EMAIL = "akshayakshay2737@gmail.com";
+import {
+  EMAILJS_CONFIG,
+  EMAILJS_ENABLED,
+  CONTACT_TO_EMAIL,
+} from "./constants/email";
 
 const initialForm = {
   name: "",
@@ -18,13 +23,18 @@ const initialForm = {
 export default function ContactSection() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle");
+  const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+    if (status === "error") {
+      setStatus("idle");
+      setErrorMessage("");
     }
   };
 
@@ -41,33 +51,73 @@ export default function ContactSection() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-
-    setStatus("loading");
-
+  const sendViaMailtoFallback = () => {
     const subject = encodeURIComponent(
       `New contact from ${form.name} - Portfolio`
     );
     const body = encodeURIComponent(
       `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
     );
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-
+    const mailto = `mailto:${CONTACT_TO_EMAIL}?subject=${subject}&body=${body}`;
     window.location.href = mailto;
+  };
 
-    setTimeout(() => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    setStatus("loading");
+    setErrorMessage("");
+
+    if (!EMAILJS_ENABLED) {
+      sendViaMailtoFallback();
+      setTimeout(() => {
+        setForm(initialForm);
+        setStatus("success");
+        setTimeout(() => setStatus("idle"), 4500);
+      }, 400);
+      return;
+    }
+
+    const templateParams = {
+      from_name: form.name,
+      from_email: form.email,
+      phone: form.phone,
+      message: form.message,
+      to_email: CONTACT_TO_EMAIL,
+      subject: `New contact from ${form.name} - Portfolio`,
+    };
+
+    try {
+      await emailjs.send(
+        EMAILJS_CONFIG.SERVICE_ID,
+        EMAILJS_CONFIG.TEMPLATE_ID,
+        templateParams,
+        EMAILJS_CONFIG.PUBLIC_KEY
+      );
       setForm(initialForm);
       setStatus("success");
-      setTimeout(() => setStatus("idle"), 3500);
-    }, 400);
+      setTimeout(() => setStatus("idle"), 5000);
+    } catch (err) {
+      console.error("EmailJS send failed:", err);
+      const detail =
+        err && typeof err === "object" && "text" in err
+          ? String(err.text || err.message || "")
+          : "";
+      setErrorMessage(
+        detail
+          ? `Couldn't send automatically (${detail}). Opening your email app instead...`
+          : "Couldn't send automatically. Opening your email app instead..."
+      );
+      setStatus("error");
+      setTimeout(() => sendViaMailtoFallback(), 800);
+    }
   };
 
   return (
     <section
       id="contact"
-      className="bg-[#070511] py-16 md:py-24 px-4 sm:px-6 scroll-mt-24 md:scroll-mt-28"
+      className="bg-[#070511] py-16 md:py-24 px-4 sm:px-6 scroll-mt-[4.5rem] sm:scroll-mt-[5rem] md:scroll-mt-28"
     >
       <div className="max-w-7xl mx-auto">
 
@@ -110,8 +160,8 @@ export default function ContactSection() {
               <Info
                 icon={<Mail size={20} />}
                 title="EMAIL"
-                value={CONTACT_EMAIL}
-                href={`mailto:${CONTACT_EMAIL}`}
+                value={CONTACT_TO_EMAIL}
+                href={`mailto:${CONTACT_TO_EMAIL}`}
               />
 
               <Info
@@ -136,6 +186,7 @@ export default function ContactSection() {
           <form
             onSubmit={handleSubmit}
             className="bg-[#1b1727] rounded-2xl sm:rounded-3xl border border-white/10 p-5 sm:p-8 md:p-10 shadow-2xl w-full"
+            noValidate
           >
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
@@ -183,11 +234,11 @@ export default function ContactSection() {
 
               <textarea
                 name="message"
-                rows="6"
+                rows="5"
                 placeholder="Drop your message here..."
                 value={form.message}
                 onChange={handleChange}
-                className={`w-full bg-[#2a2638] rounded-2xl border px-5 py-4 text-white outline-none focus:border-pink-500 resize-none ${
+                className={`w-full bg-[#2a2638] rounded-2xl border px-5 py-4 text-white outline-none focus:border-pink-500 resize-none min-h-[140px] ${
                   errors.message ? "border-red-500/80" : "border-white/10"
                 }`}
               />
@@ -200,11 +251,18 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full mt-8 bg-pink-600 hover:bg-pink-500 disabled:bg-pink-600/60 disabled:cursor-not-allowed transition rounded-2xl py-4 text-white font-semibold flex items-center justify-center gap-3"
+              onTouchEnd={(e) => {
+                if (status !== "loading") {
+                  e.preventDefault();
+                  const formEl = e.currentTarget.closest('form');
+                  if (formEl) formEl.requestSubmit();
+                }
+              }}
+              className="w-full mt-8 bg-pink-600 hover:bg-pink-500 disabled:bg-pink-600/60 disabled:cursor-not-allowed transition rounded-2xl py-4 text-white font-semibold flex items-center justify-center gap-3 min-h-[52px] touch-manipulation"
             >
               {status === "success" ? (
                 <>
-                  Opened email!
+                  Message Sent!
                   <Send size={18} />
                 </>
               ) : status === "loading" ? (
@@ -222,8 +280,20 @@ export default function ContactSection() {
 
             {status === "success" && (
               <p className="mt-4 text-center text-sm text-green-400">
-                Your email app has been opened with the pre-filled message.
-                Please send the email to deliver your message.
+                Thanks! Your message was sent to {CONTACT_TO_EMAIL}. I'll get back to you soon.
+              </p>
+            )}
+
+            {status === "error" && (
+              <p className="mt-4 flex items-start justify-center gap-2 text-center text-sm text-red-400">
+                <AlertCircle size={16} className="mt-0.5 shrink-0" />
+                <span>{errorMessage || "Something went wrong. Please try again."}</span>
+              </p>
+            )}
+
+            {!EMAILJS_ENABLED && status === "idle" && (
+              <p className="mt-3 text-center text-[11px] text-gray-500">
+                EmailJS not configured yet — form will open your email app on submit.
               </p>
             )}
 
@@ -237,13 +307,13 @@ export default function ContactSection() {
 
 function Info({ icon, title, value, href }) {
   const content = (
-    <div className="flex items-start sm:items-center gap-4 sm:gap-5 text-left">
+    <div className="flex items-start sm:items-center gap-4 sm:gap-5 text-left min-h-[56px]">
 
-      <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl bg-[#1f1b2d] border border-white/10 flex items-center justify-center text-pink-500">
+      <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl bg-[#1f1b2d] border border-white/10 flex items-center justify-center text-pink-500 min-w-[48px] min-h-[48px]">
         {icon}
       </div>
 
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
 
         <p className="text-xs tracking-widest text-gray-500">
           {title}
@@ -259,7 +329,7 @@ function Info({ icon, title, value, href }) {
   );
 
   return href ? (
-    <a href={href} className="block hover:opacity-80 transition">
+    <a href={href} className="block hover:opacity-80 transition touch-manipulation">
       {content}
     </a>
   ) : (
@@ -281,7 +351,7 @@ function Input({ label, name, type = "text", placeholder, value, onChange, error
         placeholder={placeholder}
         value={value}
         onChange={onChange}
-        className={`w-full bg-[#2a2638] rounded-xl border px-5 py-4 text-white outline-none focus:border-pink-500 ${
+        className={`w-full bg-[#2a2638] rounded-xl border px-5 py-4 text-white outline-none focus:border-pink-500 min-h-[52px] font-base ${
           error ? "border-red-500/80" : "border-white/10"
         }`}
       />

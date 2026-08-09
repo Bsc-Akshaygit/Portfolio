@@ -44,7 +44,7 @@ const projects = [
 
 export default function ProjectSection() {
   return (
-    <section id="projects" className="bg-[#070511] py-16 md:py-24 scroll-mt-24 md:scroll-mt-28">
+    <section id="projects" className="bg-[#070511] py-16 md:py-24 scroll-mt-[4.5rem] sm:scroll-mt-[5rem] md:scroll-mt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
 
         {/* Header */}
@@ -70,7 +70,7 @@ export default function ProjectSection() {
             href={GITHUB_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto self-center lg:self-auto border border-pink-500 text-pink-500 rounded-xl px-6 py-3 hover:bg-pink-500 hover:text-white duration-300 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto self-center lg:self-auto border border-pink-500 text-pink-500 rounded-xl px-6 py-3 hover:bg-pink-500 hover:text-white duration-300 flex items-center justify-center gap-2 min-h-[48px] touch-manipulation"
           >
             GitHub Profile
           </a>
@@ -104,7 +104,7 @@ export default function ProjectSection() {
                     href={GITHUB_PROFILE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-11 h-11 rounded-xl bg-[#2b2942] backdrop-blur-xl flex items-center justify-center text-white hover:bg-pink-500 duration-300"
+                    className="w-11 h-11 rounded-xl bg-[#2b2942] backdrop-blur-xl flex items-center justify-center text-white hover:bg-pink-500 duration-300 min-w-[44px] min-h-[44px]"
                   >
                     <FaGithub size={18} />
                   </a>
