@@ -82,20 +82,27 @@ export default function AboutMe() {
               <div className="flex items-center gap-2 mb-5">
                 <span className="text-pink-500 text-lg">&lt;/&gt;</span>
                 <h3 className="text-pink-500 font-semibold text-xl">
-                  Technical Skills
+                  Skills
                 </h3>
               </div>
 
               <div className="flex flex-wrap gap-3">
                 {[
-                  "JAVA",
-                  "SQL",
-                  "HTML",
-                  "CSS",
+                  "HTML5",
+                  "CSS3",
+                  "Bootstrap",
+                  "Tailwend CSS",
                   "JAVASCRIPT",
                   "ReactJS",
+                  "Redux Toolkit",
+                  "JAVA",
                   "Spring Boot",
-                  "Tailwend CSS"
+                  "REST API",
+                  "Hibernate/JPA",
+                  "MySQL",
+                  "Git/GitHub",
+                  "Docker",
+                  "Postman"
                 ].map((skill) => (
                   <span
                     key={skill}
