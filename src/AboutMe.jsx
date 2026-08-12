@@ -10,7 +10,7 @@ import { RESUME_FILE_NAME, RESUME_PATH } from "./constants/resume";
 
 export default function AboutMe() {
   return (
-    <section id="about" className="min-h-screen bg-[#070312] text-white flex items-center justify-center px-4 sm:px-6 py-16 md:py-20 lg:py-4 overflow-hidden scroll-mt-24 md:scroll-mt-28">
+    <section id="about" className="min-h-screen bg-[#070312] text-white flex items-center justify-center px-4 sm:px-6 py-16 md:py-20 lg:py-4 overflow-hidden scroll-mt-[4.5rem] sm:scroll-mt-[5rem] md:scroll-mt-28">
       <div className="w-full max-w-7xl">
         {/* Heading */}
         <div className="text-center mb-8 sm:mb-10">
@@ -82,20 +82,27 @@ export default function AboutMe() {
               <div className="flex items-center gap-2 mb-5">
                 <span className="text-pink-500 text-lg">&lt;/&gt;</span>
                 <h3 className="text-pink-500 font-semibold text-xl">
-                  Technical Skills
+                  Skills
                 </h3>
               </div>
 
               <div className="flex flex-wrap gap-3">
                 {[
-                  "JAVA",
-                  "SQL",
-                  "HTML",
-                  "CSS",
+                  "HTML5",
+                  "CSS3",
+                  "Bootstrap",
+                  "Tailwend CSS",
                   "JAVASCRIPT",
                   "ReactJS",
+                  "Redux Toolkit",
+                  "JAVA",
                   "Spring Boot",
-                  "Tailwend CSS"
+                  "REST API",
+                  "Hibernate/JPA",
+                  "MySQL",
+                  "Git/GitHub",
+                  "Docker",
+                  "Postman"
                 ].map((skill) => (
                   <span
                     key={skill}
@@ -185,7 +192,7 @@ export default function AboutMe() {
             <a
               href={RESUME_PATH}
               download={RESUME_FILE_NAME}
-              className="inline-flex mt-6 sm:mt-8 w-full sm:w-auto items-center justify-center px-6 sm:px-8 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 hover:scale-105 transition-transform duration-300 font-semibold"
+              className="inline-flex mt-6 sm:mt-8 w-full sm:w-auto items-center justify-center min-h-[48px] px-6 sm:px-8 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 hover:scale-105 transition-transform duration-300 font-semibold touch-manipulation"
             >
               Download My CV
             </a>

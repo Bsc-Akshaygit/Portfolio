@@ -13,7 +13,7 @@ const Home = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen bg-[#060016] overflow-hidden pt-24 md:pt-28 pb-12 md:pb-0">
+    <section id="home" className="relative min-h-screen bg-[#060016] overflow-hidden pt-[4.5rem] sm:pt-[5rem] md:pt-28 pb-12 md:pb-0 scroll-mt-[4.5rem] sm:scroll-mt-[5rem] md:scroll-mt-28">
       {/* Glow Background */}
       <div className="absolute top-10 -right-20 sm:top-20 sm:right-10 md:right-20 w-[280px] h-[280px] sm:w-[420px] sm:h-[420px] lg:w-[600px] lg:h-[600px] bg-pink-600/20 blur-[120px] sm:blur-[150px] lg:blur-[180px] rounded-full"></div>
 
@@ -47,7 +47,7 @@ const Home = () => {
                 href="https://www.linkedin.com/in/akshay-gaikwad-537371318?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-pink-500 transition"
+                className="hover:text-pink-500 transition inline-flex items-center justify-center min-h-[44px] min-w-[44px]"
               >
                 <FaLinkedinIn />
               </a>
@@ -55,7 +55,7 @@ const Home = () => {
                 href="https://github.com/Bsc-Akshaygit/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-pink-500 transition"
+                className="hover:text-pink-500 transition inline-flex items-center justify-center min-h-[44px] min-w-[44px]"
               >
                 <FaGithub />
               </a>
@@ -66,7 +66,11 @@ const Home = () => {
               <button
                 type="button"
                 onClick={scrollToAbout}
-                className="w-full sm:w-auto bg-pink-600 hover:bg-pink-700 transition px-6 sm:px-8 py-3 sm:py-3.5 rounded-2xl text-white font-semibold flex items-center justify-center gap-3 shadow-lg shadow-pink-600/30"
+                onTouchEnd={(e) => {
+                  e.preventDefault();
+                  scrollToAbout();
+                }}
+                className="w-full sm:w-auto min-h-[48px] bg-pink-600 hover:bg-pink-700 transition px-6 sm:px-8 py-3 sm:py-3.5 rounded-2xl text-white font-semibold flex items-center justify-center gap-3 shadow-lg shadow-pink-600/30 touch-manipulation"
               >
                 About Me
                 <FaArrowRight />
@@ -75,7 +79,7 @@ const Home = () => {
               <a
                 href={RESUME_PATH}
                 download={RESUME_FILE_NAME}
-                className="w-full sm:w-auto bg-[#151028] border border-white/10 hover:border-pink-500 transition px-6 sm:px-8 py-3 sm:py-3.5 rounded-2xl text-white font-semibold flex items-center justify-center gap-3"
+                className="w-full sm:w-auto min-h-[48px] bg-[#151028] border border-white/10 hover:border-pink-500 transition px-6 sm:px-8 py-3 sm:py-3.5 rounded-2xl text-white font-semibold flex items-center justify-center gap-3 touch-manipulation"
               >
                 Download CV
                 <FaDownload />

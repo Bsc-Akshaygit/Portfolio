@@ -32,7 +32,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/akshay-gaikwad-537371318?utm_source=share_via&utm_content=profile&utm_medium=member_android"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-500 hover:text-pink-500 transition duration-300"
+              className="text-gray-500 hover:text-pink-500 transition duration-300 inline-flex items-center justify-center min-h-[44px] min-w-[44px]"
             >
               <FaLinkedinIn size={20} />
             </a>
@@ -41,7 +41,7 @@ export default function Footer() {
               href="https://github.com/Bsc-Akshaygit/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-500 hover:text-pink-500 transition duration-300"
+              className="text-gray-500 hover:text-pink-500 transition duration-300 inline-flex items-center justify-center min-h-[44px] min-w-[44px]"
             >
               <FaGithub size={20} />
             </a>
